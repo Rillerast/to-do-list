@@ -38,8 +38,47 @@ nav {
 }
 
 .new-project-form-bg {
+  visibility: hidden;
   position: absolute;
   height: 100vh;
   width: 100%;
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.new-project-form-container {
+  padding: 20px;
+  width: 450px;
+  height: 700px;
+  background-color: white;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  gap: 10px;
+}
+
+.new-project-form-container > button {
+  font-size: 1.5rem;
+  padding: 5px 10px;
+  background-color: cyan;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#new-project-form {
+  display: flex;
+  flex-direction: column;
+  font-size: 2rem;
+}
+
+#new-project-form > input {
+  height: 2rem;
+  font-size: 1.5rem;
+  padding: 0 10px;
+  border: 2px solid black;
+  border-radius: 5px;
 }

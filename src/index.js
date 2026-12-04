@@ -7,12 +7,13 @@ import odinImage from "./odin.jpg";
 const createProject = document.querySelector(".create-project");
 
 createProject.addEventListener("click", () => {
-    const background = document.createElement("div");
-    background.classList.add("new-project-form-bg")
 
-    const formContainer = document.createElement("div");
-    background.classList.add("new-project-form")
+    document.querySelector(".new-project-form-bg").style.visibility = "visible";
+    
+});
 
-    document.querySelector("body").appendChild(background)
-    background.appendChild(formContainer)
+const cancelProject = document.querySelector(".remove-form")
+
+cancelProject.addEventListener("click", () => {
+    document.querySelector(".new-project-form-bg").style.visibility = "hidden";
 });

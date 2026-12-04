@@ -1,15 +1,23 @@
 class Project {
 
-    constructor(toDo) {
-        this.toDoList = [toDo];
+    #name
+    #toDoList
+
+    constructor(name, toDo) {
+        this.#name = name
+        this.#toDoList = [toDo];
     }
 
     addToDo(toDo) {
-        this.toDoList.push(toDo);
+        this.#toDoList.push(toDo);
     }
 
     get getToDoList() {
-        return this.toDoList
+        return this.#toDoList
+    }
+
+    get name() {
+        return this.#name
     }
 }
 
