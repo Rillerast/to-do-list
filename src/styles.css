@@ -9,24 +9,41 @@
 body {
   background-color: rebeccapurple;
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: 100px 1fr;
+  min-height: 100vh;
 }
 
 nav {
   background-color: aqua;
-  height: 100px;
+  grid-row: 1 / 2;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
 }
 
-.projects > button {
+.projects {
+  display: flex;
+  gap: 10px;
+}
+
+.projects > div {
   height: 100%;
   background-color: white;
   font-size: 2rem;
-  padding: 0 30px;
   cursor: pointer;
+}
+
+.projects > div > button {
+  height: 100%;
+  padding: 0 20px;
+  border: 1px solid black;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.projects > div > button + button {
+  font-weight: 900;
 }
 
 .create-project {
@@ -81,4 +98,9 @@ nav {
   padding: 0 10px;
   border: 2px solid black;
   border-radius: 5px;
+}
+
+.to-do-background {
+  background-color: wheat;
+  grid-row: 2 / 3;
 }
