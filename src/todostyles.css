@@ -1,0 +1,12 @@
+.to-do-background {
+  background-color: wheat;
+  grid-row: 2 / 3;
+  padding: 25px;
+}
+
+.new-to-do {
+    width: 180px;
+    font-size: 1rem;
+    padding: 10px 25px;
+    cursor: pointer;
+}

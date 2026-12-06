@@ -1,8 +1,13 @@
 // src/index.js
 import "./styles.css";
+import "./todostyles.css";
+import { generateProject } from "./generateProject.js";
 import { ToDo } from "./todo.js";
 import { Project } from "./project.js";
 import odinImage from "./odin.jpg";
+
+
+const projects = [];
 
 const createProject = document.querySelector(".create-project");
 
@@ -44,22 +49,29 @@ confirmProject.addEventListener("click", () => {
             body.removeChild(document.querySelector(".to-do-background"));
         }
 
+        // Iterate over altready present buttons to color all to white, then color the active one in light green
+        for(let i = 0; i < projectsDiv.children.length; i++) {
+            projectsDiv.children[i].children[0].style.backgroundColor = "white";
+        }
+        
+        newProjectButton.style.backgroundColor = "lightgreen";
+
         const toDoBackground = document.createElement("div");
         toDoBackground.classList.add("to-do-background");
 
-        body.append(toDoBackground);
+        body.appendChild(toDoBackground);
 
-        newProjectButton.style.backgroundColor = "lightgreen";
-
-        // Iterate over altready present buttons to color only the active one. in progress
-        for(let i = 0; i < projectsDiv.children.length; i++) {
-            console.log(projectsDiv.children[i].children)
-        }
+        // Function to generate the inner of a project
+        generateProject(toDoBackground, projects, newProjectButton.innerText)
 
     });
 
     newProjectDelete.addEventListener("click", () => {
         newProjectContainer.remove();
+        // Remove also the displayed to do if is the one active
+        if (newProjectButton.style.backgroundColor === "lightgreen") {
+            body.removeChild(document.querySelector(".to-do-background"));
+        }
     });
 
     newProjectForm.value = "";

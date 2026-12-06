@@ -99,8 +99,3 @@ nav {
   border: 2px solid black;
   border-radius: 5px;
 }
-
-.to-do-background {
-  background-color: wheat;
-  grid-row: 2 / 3;
-}
