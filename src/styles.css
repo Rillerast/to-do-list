@@ -57,9 +57,9 @@ nav {
 .new-project-form-bg {
   visibility: hidden;
   position: absolute;
-  height: 100vh;
+  height: 100%;
   width: 100%;
-  background: rgba(0, 0, 0, 0.4);
+  background-color: rgba(0, 0, 0, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;

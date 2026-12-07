@@ -3,9 +3,9 @@ class Project {
     #name
     #toDoList
 
-    constructor(name, toDo) {
+    constructor(name) {
         this.#name = name
-        this.#toDoList = [toDo];
+        this.#toDoList = [];
     }
 
     addToDo(toDo) {
@@ -16,7 +16,7 @@ class Project {
         return this.#toDoList
     }
 
-    get name() {
+    get getName() {
         return this.#name
     }
 }

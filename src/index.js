@@ -7,7 +7,7 @@ import { Project } from "./project.js";
 import odinImage from "./odin.jpg";
 
 
-const projects = [];
+let projects = [];
 
 const createProject = document.querySelector(".create-project");
 
@@ -42,6 +42,8 @@ confirmProject.addEventListener("click", () => {
     newProjectButton.innerText = newProjectForm.value;
     newProjectDelete.innerText = "X";
 
+    projects.push(new Project(newProjectForm.value))
+
     newProjectButton.addEventListener("click", () => {
 
         // Removing the background of the ToDo if already present
@@ -61,7 +63,7 @@ confirmProject.addEventListener("click", () => {
 
         body.appendChild(toDoBackground);
 
-        // Function to generate the inner of a project
+        // Function to generate the content of a project
         generateProject(toDoBackground, projects, newProjectButton.innerText)
 
     });
@@ -72,6 +74,17 @@ confirmProject.addEventListener("click", () => {
         if (newProjectButton.style.backgroundColor === "lightgreen") {
             body.removeChild(document.querySelector(".to-do-background"));
         }
+
+        // Remove the project from the old array when deleted
+        const newProjects = []
+
+        for(let i = 0; i < projects.length; i++) {
+            if (projects[i].getName !== newProjectButton.innerText) {
+                newProjects.push(projects[i]);
+            }
+        }
+
+        projects = newProjects;
     });
 
     newProjectForm.value = "";
