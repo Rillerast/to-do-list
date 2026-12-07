@@ -92,7 +92,7 @@ nav {
   font-size: 2rem;
 }
 
-#new-project-form > input {
+label + input {
   height: 2rem;
   font-size: 1.5rem;
   padding: 0 10px;
