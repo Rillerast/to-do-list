@@ -2,12 +2,30 @@ import { ToDo } from "./todo.js";
 
 export function generateProject(toDoBackground, projects, projectName) {
 
-    for (let i = 0; i < projects.length; i++) {
-        if (projects[i].getName === projectName) {
-            console.log("Project name is " + projectName);
+    function generateToDo(newToDoButton, i) {
 
+        let newToDoList = ``;
 
+        for (let j = 0; j < projects[i].getToDoList.length; j++) {
+            for (let k = 0; k < 5; k++)
+            newToDoList += `
+                <div>${projects[i].getToDoList[j].getParams[k]}</div>
+            `
         }
+
+        if (toDoBackground.querySelector(".to-do-container")) {
+            toDoBackground.querySelector(".to-do-container").remove();
+        }
+
+        const toDoContainer = document.createElement("div");
+        toDoContainer.classList.add("to-do-container");
+        // Removing button then append again so it remains on bottom
+        newToDoButton.remove();
+        toDoBackground.appendChild(toDoContainer);
+        toDoBackground.appendChild(newToDoButton);
+
+        toDoContainer.innerHTML = newToDoList;
+        
     }
 
     const newToDoButton = document.createElement("button");
@@ -15,6 +33,15 @@ export function generateProject(toDoBackground, projects, projectName) {
     newToDoButton.innerText = "Create new to do";
     newToDoButton.style.backgroundColor = "orange";
     toDoBackground.appendChild(newToDoButton);
+
+    // Generating the to do-s in the project when selected
+    for (let i = 0; i < projects.length; i++) {
+        if (projects[i].getName === projectName) {
+
+            generateToDo(newToDoButton, i);
+
+        }
+    }
 
     newToDoButton.addEventListener("click", () => {
 
@@ -56,41 +83,19 @@ export function generateProject(toDoBackground, projects, projectName) {
 
 
             for (let i = 0; i < projects.length; i++) {
-                // Adding ToDo to the correct project
 
+                // Adding ToDo to the right project
                 
                 if (projects[i].getName === projectName) {
                     projects[i].addToDo(new ToDo(title.value, description.value, dueDate.value, priority.value, done.checked));
 
-                    if (toDoBackground.querySelector(".to-do-container")) {
-                        toDoBackground.querySelector(".to-do-container").remove();
-                    }
-
-                    const toDoContainer = document.createElement("div");
-                    toDoContainer.classList.add("to-do-container");
-                    // Removing button then append again so it remains on bottom
-                    newToDoButton.remove();
-                    toDoBackground.appendChild(toDoContainer);
-                    toDoBackground.appendChild(newToDoButton);
-                    
-                    let newToDoList = ``;
-
-                    for(let j = 0; j < projects[i].getToDoList.length; j++) {
-                        for (let k = 0; k < 5; k++)
-                        newToDoList += `
-                            <div>${projects[i].getToDoList[j].getParams[k]}</div>
-                        `
-                    }
-
-                    toDoContainer.innerHTML = newToDoList;
+                    generateToDo(newToDoButton, i)
 
                 }
                 
             }
 
             newToDoFormBackground.remove();
-
-
 
         });
 
