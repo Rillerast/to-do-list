@@ -12,6 +12,10 @@ class Project {
         this.#toDoList.push(toDo);
     }
 
+    removeToDo(toDo) {
+        
+    }
+
     get getToDoList() {
         return this.#toDoList
     }

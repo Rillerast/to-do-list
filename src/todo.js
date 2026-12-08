@@ -9,7 +9,7 @@ class ToDo {
     }
 
     get getParams() {
-        return [this.title, this.description, this.dueDate, this.priority]
+        return [this.title, this.description, this.dueDate, this.priority, this.done];
     }
 }
 

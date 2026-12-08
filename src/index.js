@@ -76,15 +76,16 @@ confirmProject.addEventListener("click", () => {
         }
 
         // Remove the project from the old array when deleted
-        const newProjects = []
 
         for(let i = 0; i < projects.length; i++) {
-            if (projects[i].getName !== newProjectButton.innerText) {
-                newProjects.push(projects[i]);
+            if (projects[i].getName === newProjectButton.innerText) {
+                // Remove from i element 1 element, modifying the array in-place
+                projects.splice(i, 1);
+                // Forcing break, for now i allow projects with the same name so they are not removed all together
+                i = projects.length;
             }
         }
 
-        projects = newProjects;
     });
 
     newProjectForm.value = "";
