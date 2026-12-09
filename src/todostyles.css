@@ -52,3 +52,49 @@ input[type="checkbox"] {
   width: 25px;
   height: 25px;
 }
+
+.to-do-background {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.to-do-container {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.single-to-do-container {
+  display: flex;
+  border: 2px solid black;
+  width: 100%;
+  height: 100px;
+}
+
+.single-to-do-container > div {
+  height: 100%;
+  border-width: 0 2px 0 0;
+  border-style: solid;
+  padding: 0 10px;
+  font-size: 1.25rem;
+  width: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.single-to-do-container > .to-do-title {
+  width: 20%;
+}
+
+.single-to-do-container > .to-do-description {
+  width: 50%;
+  align-items: start;
+  justify-content: start;
+}
+
+.to-do-delete-button {
+  width: 10%;
+  cursor: pointer;
+}

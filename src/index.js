@@ -69,7 +69,7 @@ confirmProject.addEventListener("click", () => {
     });
 
     newProjectDelete.addEventListener("click", () => {
-        newProjectContainer.remove();
+
         // Remove also the displayed to do if is the one active
         if (newProjectButton.style.backgroundColor === "lightgreen") {
             body.removeChild(document.querySelector(".to-do-background"));
@@ -85,6 +85,8 @@ confirmProject.addEventListener("click", () => {
                 i = projects.length;
             }
         }
+
+        newProjectContainer.remove();
 
     });
 

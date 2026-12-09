@@ -4,27 +4,51 @@ export function generateProject(toDoBackground, projects, projectName) {
 
     function generateToDo(newToDoButton, i) {
 
-        let newToDoList = ``;
-
-        for (let j = 0; j < projects[i].getToDoList.length; j++) {
-            for (let k = 0; k < 5; k++)
-            newToDoList += `
-                <div>${projects[i].getToDoList[j].getParams[k]}</div>
-            `
-        }
-
         if (toDoBackground.querySelector(".to-do-container")) {
             toDoBackground.querySelector(".to-do-container").remove();
         }
 
         const toDoContainer = document.createElement("div");
         toDoContainer.classList.add("to-do-container");
+
         // Removing button then append again so it remains on bottom
         newToDoButton.remove();
         toDoBackground.appendChild(toDoContainer);
         toDoBackground.appendChild(newToDoButton);
 
-        toDoContainer.innerHTML = newToDoList;
+        for (let j = 0; j < projects[i].getToDoList.length; j++) {
+
+            let newToDoList = ``;
+
+            const singleToDoContainer = document.createElement("div");
+            singleToDoContainer.classList.add("single-to-do-container");
+            toDoContainer.appendChild(singleToDoContainer);
+
+            for (let k = 0; k < 5; k++) {
+                // Description field
+                if (k === 0) {
+                    newToDoList += `
+                        <div class="to-do-title">${projects[i].getToDoList[j].getParams[k]}</div>
+                    `;
+                } else if (k === 1) {
+                    newToDoList += `
+                        <div class="to-do-description">${projects[i].getToDoList[j].getParams[k]}</div>
+                    `;
+                } else {
+                    newToDoList += `
+                        <div>${projects[i].getToDoList[j].getParams[k]}</div>
+                    `;
+                }
+            }
+
+            // Adding the button for deleting the to-do
+            newToDoList += `
+                <button class="to-do-delete-button">Delete</div>
+            `;
+
+            singleToDoContainer.innerHTML = newToDoList;
+        }
+
         
     }
 
@@ -71,7 +95,7 @@ export function generateProject(toDoBackground, projects, projectName) {
                 <button type="reset" form="new-project-to-do">Reset</button>
                 <button class="remove-to-do-form">Cancel</button>
             </div>
-        `
+        `;
 
         document.querySelector(".confirm-new-to-do").addEventListener("click", () => {
 
