@@ -25,15 +25,33 @@ export function generateProject(toDoBackground, projects, projectName) {
             toDoContainer.appendChild(singleToDoContainer);
 
             for (let k = 0; k < 5; k++) {
-                // Description field
+                // Title
                 if (k === 0) {
                     newToDoList += `
                         <div class="to-do-title">${projects[i].getToDoList[j].getParams[k]}</div>
                     `;
+                // Description field
                 } else if (k === 1) {
                     newToDoList += `
                         <div class="to-do-description">${projects[i].getToDoList[j].getParams[k]}</div>
                     `;
+                // Checkbox for task done / not done
+                } else if (k === 4) {
+                    if (projects[i].getToDoList[j].getParams[k]) {
+                        newToDoList += `
+                            <div>
+                                <input type="checkbox" id="to-do-list-done-${j}" checked></input>
+                            </div>
+                        `;
+
+                    } else {
+                        newToDoList += `
+                            <div>
+                                <input type="checkbox" id="to-do-list-done-${j}"></input>
+                            </div>
+                        `;
+                    }
+                    
                 } else {
                     newToDoList += `
                         <div>${projects[i].getToDoList[j].getParams[k]}</div>
@@ -43,10 +61,20 @@ export function generateProject(toDoBackground, projects, projectName) {
 
             // Adding the button for deleting the to-do
             newToDoList += `
-                <button class="to-do-delete-button">Delete</div>
+                <button class="to-do-delete-button to-do-delete-button-${j}">Delete</div>
             `;
 
             singleToDoContainer.innerHTML = newToDoList;
+
+            // Change completed status of a to-do
+            document.querySelector(`#to-do-list-done-${j}`).addEventListener("click", () => {
+                console.log(j);
+            });
+
+            // Delete a to-do button
+            document.querySelector(`.to-do-delete-button-${j}`).addEventListener("click", () => {
+                console.log(j);
+            });
         }
 
         
