@@ -6,11 +6,32 @@ import { ToDo } from "./todo.js";
 import { Project } from "./project.js";
 import odinImage from "./odin.jpg";
 
+function addProjectButtonListeners(newProjectButton, newProjectDelete) {
+    const body = document.querySelector("body");
+    console.log("work in progress");
+}
+
+let projects = [];
 
 if (localStorage.getItem("projects")) {
-    console.log("localstorage have something in");
-} else {
-    let projects = [];
+    projects = localStorage.getItem("projects");
+    // Looping inside projects and create the buttons
+    projects.forEach((project) => {
+        
+        const projectsDiv = document.querySelector(".projects");
+
+        const newProjectContainer = document.createElement("div");
+        const newProjectButton = document.createElement("button");
+        const newProjectDelete = document.createElement("button");
+
+        projectsDiv.appendChild(newProjectContainer);
+        newProjectContainer.appendChild(newProjectButton);
+        newProjectContainer.appendChild(newProjectDelete);
+        newProjectButton.innerText = project.getName;
+        newProjectDelete.innerText = "X";
+
+        addProjectButtonListeners(newProjectButton, newProjectDelete);
+    });
 }
 
 const createProject = document.querySelector(".create-project");
