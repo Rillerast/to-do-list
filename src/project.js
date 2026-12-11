@@ -1,10 +1,10 @@
 class Project {
 
-    #name
-    #toDoList
+    #name;
+    #toDoList;
 
     constructor(name) {
-        this.#name = name
+        this.#name = name;
         this.#toDoList = [];
     }
 
@@ -12,8 +12,8 @@ class Project {
         this.#toDoList.push(toDo);
     }
 
-    removeToDo(toDo) {
-        
+    removeToDo(toDoPosition) {
+        this.#toDoList.splice(toDoPosition, 1);
     }
 
     get getToDoList() {
@@ -23,6 +23,7 @@ class Project {
     get getName() {
         return this.#name
     }
+    
 }
 
 export { Project }

@@ -68,16 +68,18 @@ export function generateProject(toDoBackground, projects, projectName) {
 
             // Change completed status of a to-do
             document.querySelector(`#to-do-list-done-${j}`).addEventListener("click", () => {
-                console.log(j);
+                projects[i].getToDoList[j].setDone = projects[i].getToDoList[j].getParams[4] ? false : true;
+                console.log(projects[i].getToDoList[j].getParams[4]);
             });
 
             // Delete a to-do button
             document.querySelector(`.to-do-delete-button-${j}`).addEventListener("click", () => {
-                console.log(j);
+                projects[i].removeToDo(j);
+                newToDoButton.remove();
+                generateProject(toDoBackground, projects, projectName);
             });
         }
 
-        
     }
 
     const newToDoButton = document.createElement("button");

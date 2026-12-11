@@ -7,7 +7,11 @@ import { Project } from "./project.js";
 import odinImage from "./odin.jpg";
 
 
-let projects = [];
+if (localStorage.getItem("projects")) {
+    console.log("localstorage have something in");
+} else {
+    let projects = [];
+}
 
 const createProject = document.querySelector(".create-project");
 
@@ -94,3 +98,4 @@ confirmProject.addEventListener("click", () => {
     document.querySelector(".new-project-form-bg").style.visibility = "hidden";
     
 });
+
