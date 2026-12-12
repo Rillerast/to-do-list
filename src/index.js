@@ -6,68 +6,9 @@ import { ToDo } from "./todo.js";
 import { Project } from "./project.js";
 import odinImage from "./odin.jpg";
 
-function addProjectButtonListeners(newProjectButton, newProjectDelete) {
-    const body = document.querySelector("body");
-    console.log("work in progress");
-}
-
-let projects = [];
-
-if (localStorage.getItem("projects")) {
-    projects = localStorage.getItem("projects");
-    // Looping inside projects and create the buttons
-    projects.forEach((project) => {
-        
-        const projectsDiv = document.querySelector(".projects");
-
-        const newProjectContainer = document.createElement("div");
-        const newProjectButton = document.createElement("button");
-        const newProjectDelete = document.createElement("button");
-
-        projectsDiv.appendChild(newProjectContainer);
-        newProjectContainer.appendChild(newProjectButton);
-        newProjectContainer.appendChild(newProjectDelete);
-        newProjectButton.innerText = project.getName;
-        newProjectDelete.innerText = "X";
-
-        addProjectButtonListeners(newProjectButton, newProjectDelete);
-    });
-}
-
-const createProject = document.querySelector(".create-project");
-
-createProject.addEventListener("click", () => {
-    document.querySelector(".new-project-form-bg").style.visibility = "visible";
-});
-
-const cancelProject = document.querySelector(".remove-form");
-
-cancelProject.addEventListener("click", () => {
-    document.querySelector(".new-project-form-bg").style.visibility = "hidden";
-    document.querySelector("#project-name").value = "";
-});
-
-const confirmProject = document.querySelector(".confirm-project");
-
-confirmProject.addEventListener("click", () => {
+function addProjectButtonListeners(projectsDiv, newProjectContainer, newProjectButton, newProjectDelete) {
 
     const body = document.querySelector("body");
-
-    const newProjectForm = document.querySelector("#project-name");
-    const projectsDiv = document.querySelector(".projects");
-
-    const newProjectContainer = document.createElement("div");
-    const newProjectButton = document.createElement("button");
-    const newProjectDelete = document.createElement("button");
-
-    projectsDiv.appendChild(newProjectContainer);
-    newProjectContainer.appendChild(newProjectButton);
-    newProjectContainer.appendChild(newProjectDelete);
-
-    newProjectButton.innerText = newProjectForm.value;
-    newProjectDelete.innerText = "X";
-
-    projects.push(new Project(newProjectForm.value))
 
     newProjectButton.addEventListener("click", () => {
 
@@ -106,6 +47,11 @@ confirmProject.addEventListener("click", () => {
             if (projects[i].getName === newProjectButton.innerText) {
                 // Remove from i element 1 element, modifying the array in-place
                 projects.splice(i, 1);
+
+                // Removing the project from localstorage
+                const storedProjects = JSON.parse(localStorage.getItem("projects"));
+                storedProjects.splice(i,1);
+                localStorage.setItem("projects", JSON.stringify(storedProjects));
                 // Forcing break, for now i allow projects with the same name so they are not removed all together
                 i = projects.length;
             }
@@ -114,6 +60,85 @@ confirmProject.addEventListener("click", () => {
         newProjectContainer.remove();
 
     });
+    
+}
+
+// localStorage.clear();
+
+let projects = [];
+
+if (localStorage.getItem("projects")) {
+
+    console.log(JSON.parse(localStorage.getItem("projects")));
+
+    JSON.parse(localStorage.getItem("projects")).forEach((project) => {
+        projects.push(new Project(project.name));
+    });
+
+    // Looping inside projects and create the buttons
+    projects.forEach((project) => {
+        
+        const projectsDiv = document.querySelector(".projects");
+
+        const newProjectContainer = document.createElement("div");
+        const newProjectButton = document.createElement("button");
+        const newProjectDelete = document.createElement("button");
+
+        projectsDiv.appendChild(newProjectContainer);
+        newProjectContainer.appendChild(newProjectButton);
+        newProjectContainer.appendChild(newProjectDelete);
+        newProjectButton.innerText = project.getName;
+        newProjectDelete.innerText = "X";
+
+        addProjectButtonListeners(projectsDiv, newProjectContainer, newProjectButton, newProjectDelete);
+
+    });
+
+}
+
+const createProject = document.querySelector(".create-project");
+
+createProject.addEventListener("click", () => {
+    document.querySelector(".new-project-form-bg").style.visibility = "visible";
+});
+
+const cancelProject = document.querySelector(".remove-form");
+
+cancelProject.addEventListener("click", () => {
+    document.querySelector(".new-project-form-bg").style.visibility = "hidden";
+    document.querySelector("#project-name").value = "";
+});
+
+const confirmProject = document.querySelector(".confirm-project");
+
+confirmProject.addEventListener("click", () => {
+
+    const newProjectForm = document.querySelector("#project-name");
+    const projectsDiv = document.querySelector(".projects");
+
+    const newProjectContainer = document.createElement("div");
+    const newProjectButton = document.createElement("button");
+    const newProjectDelete = document.createElement("button");
+
+    projectsDiv.appendChild(newProjectContainer);
+    newProjectContainer.appendChild(newProjectButton);
+    newProjectContainer.appendChild(newProjectDelete);
+
+    newProjectButton.innerText = newProjectForm.value;
+    newProjectDelete.innerText = "X";
+
+    projects.push(new Project(newProjectForm.value));
+
+    // Stringify and insert in localStorage here
+    let storedProjects = []
+
+    projects.forEach((project) => {
+        storedProjects.push({name : project.getName})
+    });
+
+    localStorage.setItem("projects", JSON.stringify(storedProjects));
+
+    addProjectButtonListeners(projectsDiv, newProjectContainer, newProjectButton, newProjectDelete)
 
     newProjectForm.value = "";
     document.querySelector(".new-project-form-bg").style.visibility = "hidden";
