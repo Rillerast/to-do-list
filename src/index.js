@@ -63,13 +63,11 @@ function addProjectButtonListeners(projectsDiv, newProjectContainer, newProjectB
     
 }
 
-// localStorage.clear();
+//localStorage.clear();
 
 let projects = [];
 
 if (localStorage.getItem("projects")) {
-
-    console.log(JSON.parse(localStorage.getItem("projects")));
 
     JSON.parse(localStorage.getItem("projects")).forEach((project) => {
         projects.push(new Project(project.name));

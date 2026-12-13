@@ -92,6 +92,14 @@ export function generateProject(toDoBackground, projects, projectName) {
     for (let i = 0; i < projects.length; i++) {
         if (projects[i].getName === projectName) {
 
+            // Empty array is truthy in Javascript so i have to check for array[0] for obtain a false value if it is empty
+
+            if (localStorage.getItem(`project-${projectName}`) && !projects[i].getToDoList[0]) {
+                JSON.parse(localStorage.getItem(`project-${projectName}`)).forEach(todo => {
+                    projects[i].addToDo(new ToDo(todo.title, todo.description, todo.dueDate, todo.priority, todo.done));
+                });
+            }
+
             generateToDo(newToDoButton, i);
 
         }
@@ -141,7 +149,26 @@ export function generateProject(toDoBackground, projects, projectName) {
                 // Adding ToDo to the right project
                 
                 if (projects[i].getName === projectName) {
+
+                    // If there are no to do list for a project, try to load it if it exists
+
+                    if (localStorage.getItem(`project-${projectName}`) && !projects[i].getToDoList[0]) {
+                        JSON.parse(localStorage.getItem(`project-${projectName}`)).forEach(todo => {
+                            projects[i].addToDo(new ToDo(todo.title, todo.description, todo.dueDate, todo.priority, todo.done));
+                        });
+                    }
+
+                    // Create new to do, appending it to the last with the method of the class, then saving the new project's to-do list to local storage
+
                     projects[i].addToDo(new ToDo(title.value, description.value, dueDate.value, priority.value, done.checked));
+
+                    let projectToDos = [];
+
+                    projects[i].getToDoList.forEach((todo) => {
+                        projectToDos.push({title : todo.getParams[0], description : todo.getParams[1], dueDate : todo.getParams[2], priority : todo.getParams[3], done : todo.getParams[4]})
+                    });
+
+                    localStorage.setItem(`project-${projectName}`, JSON.stringify(projectToDos));
 
                     generateToDo(newToDoButton, i)
 
