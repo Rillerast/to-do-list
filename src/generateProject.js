@@ -69,13 +69,28 @@ export function generateProject(toDoBackground, projects, projectName) {
             // Change completed status of a to-do
             document.querySelector(`#to-do-list-done-${j}`).addEventListener("click", () => {
                 projects[i].getToDoList[j].setDone = projects[i].getToDoList[j].getParams[4] ? false : true;
-                console.log(projects[i].getToDoList[j].getParams[4]);
+
+                // Changing status in localstorage
+                const newSavedToDo = {title : projects[i].getToDoList[j].getParams[0], description : projects[i].getToDoList[j].getParams[1],
+                    dueDate : projects[i].getToDoList[j].getParams[2], priority : projects[i].getToDoList[j].getParams[3],
+                    done : projects[i].getToDoList[j].getParams[4] ? true : false};
+                
+                const newSavedProject = JSON.parse(localStorage.getItem(`project-${projectName}`));
+                newSavedProject[j] = newSavedToDo;
+
+                localStorage.setItem(`project-${projectName}`, JSON.stringify(newSavedProject))
             });
 
             // Delete a to-do button
             document.querySelector(`.to-do-delete-button-${j}`).addEventListener("click", () => {
+                // Removing from localstorage
+                const savedProject = JSON.parse(localStorage.getItem(`project-${projectName}`));
+                savedProject.splice(i, 1);
+                localStorage.setItem(`project-${projectName}`, JSON.stringify(savedProject));
+
                 projects[i].removeToDo(j);
                 newToDoButton.remove();
+
                 generateProject(toDoBackground, projects, projectName);
             });
         }
