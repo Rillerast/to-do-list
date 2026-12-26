@@ -2,9 +2,8 @@
 import "./styles.css";
 import "./todostyles.css";
 import { generateProject } from "./generateProject.js";
-import { ToDo } from "./todo.js";
 import { Project } from "./project.js";
-import odinImage from "./odin.jpg";
+
 
 function addProjectButtonListeners(projectsDiv, newProjectContainer, newProjectButton, newProjectDelete) {
 
@@ -48,6 +47,8 @@ function addProjectButtonListeners(projectsDiv, newProjectContainer, newProjectB
                 // Remove from i element 1 element, modifying the array in-place
                 projects.splice(i, 1);
 
+                localStorage.setItem(`project-${newProjectButton.innerText}`, "");
+
                 // Removing the project from localstorage
                 const storedProjects = JSON.parse(localStorage.getItem("projects"));
                 storedProjects.splice(i,1);
@@ -63,7 +64,7 @@ function addProjectButtonListeners(projectsDiv, newProjectContainer, newProjectB
     
 }
 
-//localStorage.clear();
+// localStorage.clear();
 
 let projects = [];
 
@@ -112,34 +113,37 @@ const confirmProject = document.querySelector(".confirm-project");
 confirmProject.addEventListener("click", () => {
 
     const newProjectForm = document.querySelector("#project-name");
-    const projectsDiv = document.querySelector(".projects");
-
-    const newProjectContainer = document.createElement("div");
-    const newProjectButton = document.createElement("button");
-    const newProjectDelete = document.createElement("button");
-
-    projectsDiv.appendChild(newProjectContainer);
-    newProjectContainer.appendChild(newProjectButton);
-    newProjectContainer.appendChild(newProjectDelete);
-
-    newProjectButton.innerText = newProjectForm.value;
-    newProjectDelete.innerText = "X";
-
-    projects.push(new Project(newProjectForm.value));
-
-    // Stringify and insert in localStorage here
-    let storedProjects = []
-
-    projects.forEach((project) => {
-        storedProjects.push({name : project.getName})
-    });
-
-    localStorage.setItem("projects", JSON.stringify(storedProjects));
-
-    addProjectButtonListeners(projectsDiv, newProjectContainer, newProjectButton, newProjectDelete)
-
+    
+    // Maximum of 5 projects allowed
+    if (projects.length < 5) {
+        const projectsDiv = document.querySelector(".projects");
+    
+        const newProjectContainer = document.createElement("div");
+        const newProjectButton = document.createElement("button");
+        const newProjectDelete = document.createElement("button");
+    
+        projectsDiv.appendChild(newProjectContainer);
+        newProjectContainer.appendChild(newProjectButton);
+        newProjectContainer.appendChild(newProjectDelete);
+    
+        newProjectButton.innerText = newProjectForm.value;
+        newProjectDelete.innerText = "X";
+    
+        projects.push(new Project(newProjectForm.value));
+    
+        // Stringify and insert in localStorage here
+        let storedProjects = []
+    
+        projects.forEach((project) => {
+            storedProjects.push({name : project.getName})
+        });
+    
+        localStorage.setItem("projects", JSON.stringify(storedProjects));
+    
+        addProjectButtonListeners(projectsDiv, newProjectContainer, newProjectButton, newProjectDelete);
+    }
+    
     newProjectForm.value = "";
     document.querySelector(".new-project-form-bg").style.visibility = "hidden";
     
 });
-

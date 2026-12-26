@@ -107,7 +107,7 @@ export function generateProject(toDoBackground, projects, projectName) {
     for (let i = 0; i < projects.length; i++) {
         if (projects[i].getName === projectName) {
 
-            // Empty array is truthy in Javascript so i have to check for array[0] for obtain a false value if it is empty
+            // Empty array is truthy in Javascript so i have to check for array[0] for obtain a false value if it is undefined
 
             if (localStorage.getItem(`project-${projectName}`) && !projects[i].getToDoList[0]) {
                 JSON.parse(localStorage.getItem(`project-${projectName}`)).forEach(todo => {
