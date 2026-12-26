@@ -47,7 +47,7 @@ function addProjectButtonListeners(projectsDiv, newProjectContainer, newProjectB
                 // Remove from i element 1 element, modifying the array in-place
                 projects.splice(i, 1);
 
-                localStorage.setItem(`project-${newProjectButton.innerText}`, "");
+                localStorage.removeItem(`project-${newProjectButton.innerText}`);
 
                 // Removing the project from localstorage
                 const storedProjects = JSON.parse(localStorage.getItem("projects"));
